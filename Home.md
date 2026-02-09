@@ -19,8 +19,10 @@ I chose a social media platform because of the different backend systems like me
 
 ## Engineering Decisions
 ### Backend Framework Choice
-Meep's backend is built on a Bun and Hono framework primarily for its faster startup time when compared to Node.js and Deno. Secondly, working with external packages made me turn away from Deno with its significantly smaller package ecosystem and look towards bun with its faster package installation. Lastly, bun's native websockets, JWT and testing support really reduced integration overhead. Enjoying all these benefits meant sacrificing community support and in depth docs that came with Node.js making debugging and integration difficult at times.
+Meep's backend is built on a Bun and Hono framework primarily for its faster startup time when compared to Node.js and Deno. Secondly, working with external packages made me turn away from Deno with its significantly smaller package ecosystem and look towards Bun with its wide support of npm packages and faster package installation. Lastly, Bun's native websockets, JWT and testing support really reduced integration overhead. Enjoying all these benefits meant sacrificing community support and in depth docs that came with Node.js making debugging and integration difficult at times.
 
+### Elasticsearch
+Initially the search was done through a regular SQL query but after running tests g with external packages made me turn away from Deno with its significantly smaller package ecosystem and look towards Bun with its wide support of npm packages and faster package installation. Lastly, Bun's native websockets, JWT and testing support really reduced integration overhead. Enjoying all these benefits meant sacrificing community support and in depth docs that came with Node.js making debugging and integration difficult at times.
 
 
 
