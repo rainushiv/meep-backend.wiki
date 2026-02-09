@@ -8,9 +8,14 @@ I chose a social media platform because of the different backend systems like me
 ## High Level Architecture 
 
 * Client
-* Client
-* Client
-* Client
+* Authentication & Authorization
+* API Server
+* Database
+* Search Layer
+* Media Storage and Delivery
+* Real-Time Layer
+
+
 
 
 
