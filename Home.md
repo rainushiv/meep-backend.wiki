@@ -22,8 +22,14 @@ I chose a social media platform because of the different backend systems like me
 Meep's backend is built on a Bun and Hono framework primarily for its faster startup time when compared to Node.js and Deno. Secondly, working with external packages made me turn away from Deno with its significantly smaller package ecosystem and look towards Bun with its wide support of npm packages and faster package installation. Lastly, Bun's native websockets, JWT and testing support really reduced integration overhead. Enjoying all these benefits meant sacrificing community support and in depth docs that came with Node.js making debugging and integration difficult at times.
 
 ### Elasticsearch
-Initially the search was done through a regular SQL query but after running tests g with external packages made me turn away from Deno with its significantly smaller package ecosystem and look towards Bun with its wide support of npm packages and faster package installation. Lastly, Bun's native websockets, JWT and testing support really reduced integration overhead. Enjoying all these benefits meant sacrificing community support and in depth docs that came with Node.js making debugging and integration difficult at times.
+Initially the search layer was done using a SQL query, but with a growing dataset it quickly showed signs of slowing down on a simple username search and with plans to grow and incorporate user posts in the future I needed an alternative. Through research I found Elasticsearch's use of parallelization and sharding provided a long term solution to my problem. I integrated Elasticsearch which provided quick and sustained search times as my dataset grew and opened the door to vector search on user posts in the future.
 
+### Media Pipeline
+Meep's media files were already stored in S3 which accounted for scalability, but media calls to S3 have origin fetch latencies and high bandwidth costs. To optimize for repeated low latency calls I implemented CloudFront. It cached results from high bandwidth workloads removing unnecessary repeated work. The integration offloaded media delivery from the core compute ensuring that the bottleneck would be logic not high bandwidth calls on the core services.
+
+
+
+ Elasticsearch provided consistent search times as load grew and supported vector search for future expansions. 
 
 
 
