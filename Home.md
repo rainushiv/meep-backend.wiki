@@ -6,16 +6,15 @@ Meep is a social media platform I built end to end to explore designing backend 
 I chose a social media platform because of the different backend systems like media upload pipelines for fast reads and real time features for low latency chatting. Having already made a CRUD app I decided to build something with real world constraints to understand decisions and trade offs handled in designing real production systems. The system's focus was to have sustained performance and reliability as the usage grew. 
 
 ## High Level Architecture 
+<p align="center">
+<img width="780" height="400" alt="Screenshot 2026-02-09 at 9 53 47 PM" src="https://github.com/user-attachments/assets/7359337f-6679-417d-925e-1d6bcf0a4a46" />
+</p>
 
-* Client
-* Authentication & Authorization
-* API Server
-* Database
-* Search Layer
-* Media Storage and Delivery
-* Real-Time Layer
+>High-level architecture highlighting core application services and externally managed workloads.
 
-**Request:** Client -> Authentication/Authorization -> API Server -> Service(eg. Search, Media, etc.)
+**Requests:** Client -> API Server -> Services(e.g Media, Search, etc.)
+
+
 
 ## Engineering Decisions
 ### Backend Framework Choice
@@ -29,6 +28,9 @@ Initially the search layer was done using a SQL query, but with a growing datase
 ### Media Pipeline
 Meep's media files were already stored in S3 which accounted for scalability, but media calls to S3 have origin fetch latencies and high bandwidth costs. To optimize for repeated low latency calls I implemented CloudFront. It cached results from high bandwidth workloads removing unnecessary repeated work. The integration offloaded media delivery from the core compute ensuring that the bottleneck would be logic not high bandwidth calls on the core services.
 
+## Trade Offs and Lessons Learned
+### Trade Offs
+When choosing Bun as my framework instead of Node.js I gained fast start up times, quick package installation and reduced integration overhead. With all the benefits I had to accept that I would be spending more time debugging than usual because of Bun's infantile state. Elasticsearch provided amazing benefits to my search making it fast, efficient and robust but added a layer of complexity. Elasticsearch required data to be sent directly to it so that the data can be properly processed instead of working through my own database. This lead to the coupling of .
 
 
  Elasticsearch provided consistent search times as load grew and supported vector search for future expansions. 
