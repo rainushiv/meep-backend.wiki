@@ -3,7 +3,7 @@ Meep is a social media platform I built end to end to explore designing backend 
 
 ## Problem Statement
 
-I chose a social media platform because of the different backend systems like media upload pipelines for fast reads and real time features for low latency chatting. Having already made a CRUD app I decided to build something with real world constraints to understand decisions and trade offs handled for designing real production systems. The system's focus was to have sustained performance and reliability as the usage grew. 
+I chose a social media platform because of the different backend systems like media upload pipelines for fast reads and real time features for low latency chatting. Having already made a CRUD app I decided to build something with real world constraints to understand decisions and trade offs handled in designing real production systems. The system's focus was to have sustained performance and reliability as the usage grew. 
 
 ## High Level Architecture 
 
@@ -19,10 +19,12 @@ I chose a social media platform because of the different backend systems like me
 
 ## Engineering Decisions
 ### Backend Framework Choice
-Meep's backend is built on a Bun and Hono framework primarily for its faster startup time when compared to Node.js and Deno. Secondly, working with external packages made me turn away from Deno with its significantly smaller package ecosystem and look towards Bun with its wide support of npm packages and faster package installation. Lastly, Bun's native websockets, JWT and testing support really reduced integration overhead. Enjoying all these benefits meant sacrificing community support and in depth docs that came with Node.js making debugging and integration difficult at times.
+Meep's backend is built on a Bun and Hono framework primarily for its faster startup time when compared to Node.js and Deno. Secondly, working with external packages made me turn away from Deno with its significantly smaller package ecosystem and look towards Bun with its wide support of npm packages and faster package installation. Lastly, Bun's native websockets, JWT and testing support really reduced integration overhead. Enjoying all these benefits came at the cost of harder debugging and integration due to the smaller community and less in depth docs compared to Node.js.
+
+
 
 ### Elasticsearch
-Initially the search layer was done using a SQL query, but with a growing dataset it quickly showed signs of slowing down on a simple username search and with plans to grow and incorporate user posts in the future I needed an alternative. Through research I found Elasticsearch's use of parallelization and sharding provided a long term solution to my problem. I integrated Elasticsearch which provided quick and sustained search times as my dataset grew and opened the door to vector search on user posts in the future.
+Initially the search layer was done using a SQL query, but with a growing dataset it quickly showed signs of slowing down on a simple username search and with plans to grow and incorporate user posts in the future I needed an alternative. Through research I found Elasticsearch, it's use of parallelization and sharding provided a long term solution to my problem. Integrating Elasticsearch provided quick and sustained search times as my dataset grew and opened the door to vector search on user posts in the future.
 
 ### Media Pipeline
 Meep's media files were already stored in S3 which accounted for scalability, but media calls to S3 have origin fetch latencies and high bandwidth costs. To optimize for repeated low latency calls I implemented CloudFront. It cached results from high bandwidth workloads removing unnecessary repeated work. The integration offloaded media delivery from the core compute ensuring that the bottleneck would be logic not high bandwidth calls on the core services.
