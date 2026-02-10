@@ -30,7 +30,7 @@ Meep's media files were already stored in S3 which accounted for scalability, bu
 
 ## Trade Offs and Lessons Learned
 ### Trade Offs
-When choosing Bun as my framework instead of Node.js I gained fast start up times, quick package installation and reduced integration overhead. With all the benefits I had to accept that I would be spending more time debugging than usual because of Bun's infantile state. Elasticsearch provided amazing benefits to my search making it fast, efficient and robust but added a layer of complexity. Elasticsearch required data to be sent directly to it so that the data can be properly processed instead of working through my own database. This lead to the coupling of .
+When choosing Bun as my framework instead of Node.js I gained fast start up times, quick package installation and reduced integration overhead. With Bun being a brand new framework I had to accept that I would be spend more time debugging. Elasticsearch provided amazing benefits to my search making it fast, efficient and robust but added a layer of complexity. Elasticsearch required data to be sent directly to it so that the data can be properly processed instead of working through my own database. This lead to the an added layer of data handling, data duplication and the coupling of database and Elasticsearch requests .
 
 
  Elasticsearch provided consistent search times as load grew and supported vector search for future expansions. 
