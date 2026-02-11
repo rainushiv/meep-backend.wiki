@@ -28,20 +28,20 @@ Initially the search layer was done using a SQL query, but with a growing datase
 ### Media Pipeline
 Meep's media files were already stored in S3 which accounted for scalability, but media calls to S3 have origin fetch latencies and high bandwidth costs. To optimize for repeated low latency calls I implemented CloudFront. It cached results from high bandwidth workloads removing unnecessary repeated work. The integration offloaded media delivery from the core compute ensuring that the bottleneck would be logic not high bandwidth calls on the core services.
 
-## Trade Offs and Lessons Learned
-### Trade Offs
+
+## Trade Offs
 When choosing Bun as my framework I gained faster start up times and quick package installation which shortened early development cycle. Bun's native tool support also reduced integration overhead keeping package.json lean with fewer third party packages. However, Bun having an early stage ecosystem required increased integration effort because of limited community resources. Integrating Elasticsearch meant handling data duplication across both my native database and search index in exchange for improved search latency as the dataset grew. Ensuring consistent state required tight coupling of systems which limited independent scaling, but reduced chances of diverging state.
-### Lessons 1
+
+## Lessons Learned
+
+### Lessons One
 I assumed introducing newer technologies would provide higher performance with low integration friction. However, during development, limited documentation and ecosystem maturity increased integration and troubleshooting effort. This highlighted the need to evaluate ecosystem maturity against performance gains when selecting new technologies. 
-### Lessons 2
+### Lessons Two
 When adopting specialized systems that improve performance, I expected integration effort without significantly impacting the system's complexity. In practice, maintaining consistent state across systems introduced tighter coupling and coordination overhead. This demonstrated that performance improvements can strain the modularity of the codebase requiring proper evaluation of long-term operational impact.
 
-### Lesson 3
+### Lesson Three
+Early architectural decisions optimized for iteration speed and performance optimization. However, in the long term, these led to constraints that would require refactoring or reevaluating resource requirements to support scalability and maintainability. This reinforced that architectural choices create long-term inertia, requiring consideration for growth even in early development of systems.
 
 
 
 
-
-
-
-These focuses were applied on the search,real time layer and media delivery, but will soon come to the database, client and api server.
