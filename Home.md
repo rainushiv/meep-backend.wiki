@@ -31,9 +31,8 @@ Meep's media files were already stored in S3 which accounted for scalability, bu
 ## Trade Offs and Lessons Learned
 ### Trade Offs
 When choosing Bun as my framework I gained faster start up times and quick package installation which shortened early development cycle. Bun's native tool support also reduced integration overhead keeping package.json lean with fewer third party packages. However, Bun having an early stage ecosystem required increased integration effort because of limited community resources. Integrating Elasticsearch meant handling data duplication across both my native database and search index in exchange for improved search latency as the dataset grew. Ensuring consistent state required tight coupling of systems which limited independent scaling, but reduced chances of diverging state.
-### Lessons Learnt
-
-
+### Lessons 1
+I assumed introducing newer technologies would provide higher performance with low integration friction. However, during development, limited documentation and ecosystem maturity increased integration and troubleshooting effort. This highlighted the need to evaluate ecosystem maturity against performance gains when selecting new technologies. 
 
 
 
