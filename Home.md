@@ -33,9 +33,10 @@ Meep's media files were already stored in S3 which accounted for scalability, bu
 When choosing Bun as my framework I gained faster start up times and quick package installation which shortened early development cycle. Bun's native tool support also reduced integration overhead keeping package.json lean with fewer third party packages. However, Bun having an early stage ecosystem required increased integration effort because of limited community resources. Integrating Elasticsearch meant handling data duplication across both my native database and search index in exchange for improved search latency as the dataset grew. Ensuring consistent state required tight coupling of systems which limited independent scaling, but reduced chances of diverging state.
 ### Lessons 1
 I assumed introducing newer technologies would provide higher performance with low integration friction. However, during development, limited documentation and ecosystem maturity increased integration and troubleshooting effort. This highlighted the need to evaluate ecosystem maturity against performance gains when selecting new technologies. 
+### Lessons 2
+When adopting specialized systems that improve performance, I expected integration effort without significantly impacting the system's complexity. In practice, maintaining consistent state across systems introduced tighter coupling and coordination overhead. This demonstrated that performance improvements can strain the modularity of the codebase requiring proper evaluation of long-term operational impact.
 
-
-
+### Lesson 3
 
 
 
