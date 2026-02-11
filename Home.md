@@ -42,6 +42,7 @@ When adopting specialized systems that improve performance, I expected integrati
 ### Lesson Three
 Early architectural decisions optimized for iteration speed and performance optimization. However, in the long term, these led to constraints that would require refactoring or reevaluating resource requirements to support scalability and maintainability. This reinforced that architectural choices create long-term inertia, requiring consideration for growth even in early development of systems.
 
-
+# Summary 
+This project was designed to build a performant and scalable backend system while maintaining clarity and intentional architectural structure. Throughout development, the focus extended beyond raw performance to include correctness, maintainability, and long-term operational impact. Implementing specialized systems and newer technologies required deliberate trade-offs between ecosystem maturity, performance optimization, system complexity, and scalability. As the architecture evolved, it became clear that performance improvements often redistribute complexity and that early design decisions introduce long-term structural constraints. This experience strengthened my ability to evaluate trade-offs deliberately and design systems with both present requirements and future growth in mind.
 
 
